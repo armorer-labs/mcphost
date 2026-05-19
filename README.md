@@ -278,6 +278,28 @@ Each local server entry requires:
 - `allowedTools`: (Optional) Array of tool names to include (whitelist)
 - `excludedTools`: (Optional) Array of tool names to exclude (blacklist)
 
+To add local prompt-injection, credential, exfiltration, and risky tool-call
+checks before forwarding requests to a stdio server, wrap the local command with
+[Armorer Guard](https://github.com/ArmorerLabs/Armorer-Guard):
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "type": "local",
+      "command": [
+        "armorer-guard",
+        "mcp-proxy",
+        "--",
+        "npx",
+        "@modelcontextprotocol/server-filesystem",
+        "${env://WORK_DIR:-/tmp}"
+      ]
+    }
+  }
+}
+```
+
 #### Remote Servers
 For remote MCP servers accessible via HTTP:
 ```json
